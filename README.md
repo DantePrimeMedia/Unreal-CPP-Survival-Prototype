@@ -41,7 +41,7 @@ The project owner opened and play-tested the **clean portfolio copy** in Unreal 
 6. **PASS** — Building placement and rotation work.
 7. **PASS** — Objectives update when collecting resources or building.
 
-These are **user-reported in-editor functional tests**, not an automated test suite or independent code-quality audit. Additional GAM-495 refinements have since been implemented; the earlier seven checks do not represent a new full regression test of the refined version. Some defensive checks (such as UI-pointer handling) remain opportunities for future improvement.
+These are **user-reported in-editor functional tests**, not an automated test suite or independent code-quality audit. Additional GAM-495 refinements have since been implemented. The creator reported completing a full gameplay playthrough of the refined version before submission, including testing the updated survival mechanics and wandering AI. The earlier seven checks remain a record of the initial portfolio build, not a separately documented regression test suite. Some defensive checks (such as UI-pointer handling) remain opportunities for future improvement.
 
 ## GAM-495 refinements (November 2026)
 
@@ -73,6 +73,25 @@ Screenshots captured from the working Unreal Engine 5.7 prototype.
 ![Victory screen after completing the prototype objectives](04-objective-completion.png)
 
 **Gameplay video:** [Watch or download the survival gameplay demonstration](Survival.mp4) (tracked with Git LFS).
+
+## GAM-495 ePortfolio artifact details
+
+- **Artifact name:** C++ Survival and Building Prototype
+- **Artifact description:** A third-person survival gameplay prototype in which the player gathers resources, manages health, hunger and stamina, crafts and places building pieces, and completes resource and construction objectives in an environment with wandering NPCs.
+- **Tools used:** Unreal Engine 5.7, C++, Visual Studio, Blueprints, UMG, Animation Blueprints, Unreal navigation tools, Git, and GitHub.
+- **Highlighted skills:** Gameplay programming, resource and inventory management, survival mechanics, building placement, AI navigation, animation state machines, UI integration, debugging, testing, and version control.
+
+## Artifact reflection
+
+**Creating and polishing the artifact.** I originally developed this project for GAM-312 to explore how different gameplay systems could work together in a survival prototype. The player can gather resources, craft building pieces, manage survival statistics, and work toward objectives. When I returned to the project for GAM-495, I wanted to improve the systems I had already created rather than start over. I focused on making resource gathering, building placement, survival mechanics, and NPC behavior more reliable.
+
+**What I learned.** Revisiting my earlier C++ code helped me recognize the importance of avoiding duplicated logic and handling edge cases. I gained more experience with clamping numerical values, reporting whether an operation succeeded, and connecting C++ gameplay functions to Blueprint interfaces and widgets. I also learned more about how AI navigation and animation state machines work together, particularly how movement speed can drive animation transitions independently of player input.
+
+**Challenges.** One challenge was correcting the resource depletion and building placement logic without breaking the existing gameplay. I also discovered that the wandering NPC could stop moving permanently if a navigation attempt failed, and that it appeared to slide instead of walk. I added retry paths for unsuccessful navigation and changed the idle and walking transitions to use ground speed. Another challenge was making berry consumption restore stamina and hunger without rejecting increases near their maximum values. Testing each change separately helped me identify problems before moving on.
+
+**How I incorporated feedback.** My instructor-approved refinement plan called for removing duplicated resource-gathering logic, addressing resource depletion, correcting building-placement success reporting, reviewing the status interface, and polishing the wandering AI demonstration. I used those priorities to guide my changes and completed a full gameplay playthrough before submitting the refined artifact. The instructor awarded the milestone full credit (35/35) and provided positive overall feedback. The overall feedback available to me did not specify further changes; any additional recommendations from the detailed rubric can be incorporated in a future revision.
+
+**How the artifact improved.** The refined prototype handles resource collection and survival statistics more consistently, reports building placement success correctly, and closes the crafting menu after successful building selection. I corrected the duplicate ceiling crafting output and improved the building shapes. The wandering NPC now retries failed navigation attempts and uses walking animations instead of sliding. The building placement viewpoint and visual presentation still have room for improvement, but the project better demonstrates my ability to debug, maintain, and refine interconnected gameplay systems in C++ and Blueprints.
 
 ## Provenance and publication
 
